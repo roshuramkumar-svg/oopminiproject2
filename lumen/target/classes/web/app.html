@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen — your dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard" data-theme="sage-light">
+  <aside class="sidebar">
+    <a class="brand" href="index.html">lumen<span>.</span></a>
+    <nav aria-label="Dashboard">
+      <button class="nav-link active" data-view="today">Today</button><button class="nav-link" data-view="tasks">Tasks</button>
+      <button class="nav-link" data-view="calendar">Calendar</button><button class="nav-link" data-view="habits">Habits</button>
+      <button class="nav-link" data-view="goals">Goals</button><button class="nav-link" data-view="notes">Notes / Journal</button>
+      <button class="nav-link" data-view="budget">Budget</button><button class="nav-link" data-view="health">Health</button>
+      <button class="nav-link" data-view="meals">Meals</button><button class="nav-link" data-view="insights">Insights</button>
+      <button class="nav-link" data-view="settings">Settings</button>
+    </nav>
+    <a class="button secondary signout logout-button" href="login.html">Sign out</a>
+  </aside>
+  <main class="workspace">
+    <section class="quick-capture card" aria-label="Quick capture">
+      <form id="quick-capture-form">
+        <input id="quick-capture-text" placeholder="Try “Remind me to call mom tomorrow at 6pm”" aria-label="Quick capture" required>
+        <button class="button secondary" id="voice-button" type="button" aria-label="Dictate capture">Mic</button>
+        <button class="button" type="submit">Capture</button>
+      </form>
+      <p class="muted small" id="capture-status" aria-live="polite">Type a note or use voice dictation.</p>
+      <div class="confirm-card hidden" id="capture-confirm" aria-live="polite">
+        <p id="capture-preview"></p>
+        <button class="button" id="capture-save" type="button">Save</button>
+        <button class="button secondary" id="capture-cancel" type="button">Cancel</button>
+      </div>
+      <div id="capture-list" aria-live="polite"></div>
+    </section>
+    <section class="view active" id="today"><p class="eyebrow">MONDAY, YOUR WAY</p><h1>Today</h1><p class="intro">A fresh start. Choose what matters most.</p>
+      <div class="cards"><article class="card"><h2>Tasks</h2><label class="check"><input type="checkbox"> Review today's priorities</label><label class="check"><input type="checkbox"> Take a mindful break</label></article>
+      <article class="card"><h2>Habits</h2><p>Morning stretch <span class="pill">3 day streak</span></p><label class="check"><input type="checkbox"> Check in today</label></article>
+      <article class="card"><h2>Meals</h2><p>Lunch · Veggie bowl</p><p>Dinner · Plan a meal</p></article><article class="card"><h2>Mood</h2><p>How are you feeling?</p><select aria-label="Mood"><option>Choose mood</option><option>Great</option><option>Good</option><option>Okay</option><option>Low</option></select></article></div>
+    </section>
+    <section class="view" id="tasks"><h1>Tasks</h1><div class="card"><form class="inline-form"><input placeholder="Add a task..." required><select aria-label="Priority"><option>Priority</option><option>High</option><option>Medium</option><option>Low</option></select><input type="date" aria-label="Due date"><button class="button">Add</button></form><p>Completion <progress value="2" max="5"></progress> 40%</p><label class="check"><input type="checkbox"> Prepare weekly plan · High · Today</label><label class="check indent"><input type="checkbox"> Review calendar (subtask)</label></div></section>
+    <section class="view" id="calendar"><h1>Calendar</h1><div class="card"><p>Weekly view · June 10–16</p><div class="week"><span>Mon<br>Plan</span><span>Tue<br>Walk</span><span>Wed</span><span>Thu<br>Meeting</span><span>Fri</span><span>Sat</span><span>Sun</span></div><p class="muted">No event conflicts detected.</p><form class="inline-form"><input placeholder="New event"><input type="datetime-local" aria-label="Event time"><button class="button">Add event</button></form></div></section>
+    <section class="view" id="habits"><h1>Habits</h1><div class="card"><h2>Morning stretch</h2><p>Current streak: 3 days · Longest: 12 days</p><label class="check"><input type="checkbox"> Check in for today</label></div></section>
+    <section class="view" id="goals"><h1>Goals</h1><div class="card"><h2>Move more this month</h2><p>Linked task progress</p><progress value="3" max="5"></progress> 3 of 5 tasks</div></section>
+    <section class="view" id="notes"><h1>Notes / Journal</h1><div class="card"><input id="note-search" placeholder="Search notes"><textarea placeholder="Write a note... Use **bold** or # heading"></textarea><div class="inline-form"><input placeholder="Tags"><select aria-label="Mood"><option>Mood</option><option>Great</option><option>Good</option><option>Okay</option><option>Low</option></select><button class="button">Save note</button></div><p class="muted">Your notes will appear here.</p></div></section>
+    <section class="view" id="budget"><h1>Budget</h1><div class="cards"><article class="card"><h2>This month</h2><p>Income <b>$3,200</b></p><p>Expenses <b>$1,840</b></p><p>Balance <b>$1,360</b></p></article><article class="card"><h2>Spending by category</h2><p>Food <span class="bar" style="--size:70%"></span></p><p>Home <span class="bar" style="--size:48%"></span></p><p>Travel <span class="bar" style="--size:28%"></span></p></article></div><div class="card inline-form"><input placeholder="Amount"><select aria-label="Type"><option>Expense</option><option>Income</option></select><input placeholder="Category"><button class="button">Add entry</button></div></section>
+    <section class="view" id="health"><h1>Health</h1><div class="card inline-form"><label>Water<input type="number" min="0" placeholder="Glasses"></label><label>Sleep<input type="number" min="0" step=".5" placeholder="Hours"></label><label>Workout<input type="text" placeholder="Activity"></label><label>Mood (1–5)<input type="number" min="1" max="5"></label><button class="button">Save check-in</button></div></section>
+    <section class="view" id="meals"><h1>Meals</h1><div class="card"><p>Weekly meal planner</p><div class="week"><span>Mon<br>Salad</span><span>Tue<br>Pasta</span><span>Wed<br>—</span><span>Thu<br>—</span><span>Fri<br>—</span><span>Sat<br>—</span><span>Sun<br>—</span></div><h2>Grocery list</h2><label class="check"><input type="checkbox"> Tomatoes</label><label class="check"><input type="checkbox"> Spinach</label><form class="inline-form"><input placeholder="Add grocery item"><button class="button">Add</button></form></div></section>
+    <section class="view" id="insights">
+      <h1>Insights</h1>
+      <div class="cards">
+        <article class="card"><h2>Sustainable pace</h2><p id="pace-result">Loading weekly data…</p></article>
+        <article class="card"><h2>Eco score</h2><p id="eco-result">Loading weekly data…</p></article>
+        <article class="card"><h2>Sleep and mood</h2><p id="correlation-result">Loading weekly data…</p></article>
+        <article class="card"><h2>Balance wheel</h2><canvas id="balance-chart" width="420" height="340" aria-label="Radar chart of eight life areas scored from zero to ten"></canvas></article>
+      </div>
+      <div class="cards">
+        <form class="card insight-form" id="daily-insight-form">
+          <h2>Sleep, mood, and rest</h2>
+          <label>Date<input type="date" name="date" required></label>
+          <label>Sleep hours<input type="number" name="sleep" min="0.1" max="24" step="0.1" required></label>
+          <label>Mood (1–5)<select name="mood" required><option value="">Choose mood</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+          <label><input type="checkbox" name="restDay" value="true"> This was a rest day</label>
+          <button class="button">Save check-in</button><p class="muted small" id="daily-insight-status" aria-live="polite"></p>
+        </form>
+        <form class="card insight-form" id="eco-insight-form">
+          <h2>Eco-friendly meal or purchase</h2>
+          <label>Date<input type="date" name="date" required></label>
+          <label>Type<select name="type"><option>Meal</option><option>Purchase</option></select></label>
+          <label>Item<input name="label" placeholder="e.g. local vegetables" required></label>
+          <label>Eco tag<select name="tag"><option value="1">1 · Low</option><option value="2">2 · Medium</option><option value="3">3 · High</option></select></label>
+          <button class="button">Save eco entry</button><p class="muted small" id="eco-insight-status" aria-live="polite"></p>
+        </form>
+        <form class="card insight-form balance-form" id="balance-insight-form">
+          <h2>Weekly balance counts</h2><label>Date<input type="date" name="date" required></label>
+          <label>Health<input type="number" name="Health" min="0" max="1000" value="0" required></label>
+          <label>Career<input type="number" name="Career" min="0" max="1000" value="0" required></label>
+          <label>Finance<input type="number" name="Finance" min="0" max="1000" value="0" required></label>
+          <label>Relationships<input type="number" name="Relationships" min="0" max="1000" value="0" required></label>
+          <label>Growth<input type="number" name="Growth" min="0" max="1000" value="0" required></label>
+          <label>Fun<input type="number" name="Fun" min="0" max="1000" value="0" required></label>
+          <label>Environment<input type="number" name="Environment" min="0" max="1000" value="0" required></label>
+          <label>Rest<input type="number" name="Rest" min="0" max="1000" value="0" required></label>
+          <button class="button">Save balance counts</button><p class="muted small" id="balance-insight-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="view" id="settings"><h1>Settings</h1><div class="card settings"><label class="setting-row" for="theme-select">Accent theme<select id="theme-select"><option value="sage">Sage</option><option value="lavender">Lavender</option><option value="sand">Sand</option><option value="ocean">Ocean</option></select></label><label class="setting-row" for="theme-toggle"><input id="theme-toggle" type="checkbox"> Use dark theme</label><form id="password-form"><label>Current password<input name="oldPassword" type="password" autocomplete="current-password" required></label><label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label><label>Confirm new password<input name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required></label><button class="button">Update password</button><p class="muted small" id="password-status" aria-live="polite"></p></form><div class="actions"><button class="button secondary">Export CSV</button><button class="button secondary">Export JSON</button><button class="button secondary">Back up</button><label class="button secondary file-button">Restore<input type="file" hidden></label><a class="button secondary logout-button" href="login.html">Sign out</a></div></div></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

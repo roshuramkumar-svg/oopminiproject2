@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Lumen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page" data-theme="sage-light">
+  <a class="brand" href="index.html">lumen<span>.</span></a>
+  <main class="auth-card">
+    <p class="eyebrow">Your space, your pace</p><h1>Welcome to Lumen</h1>
+    <div class="tabs"><button class="tab active" data-tab="signin">Sign in</button><button class="tab" data-tab="signup">Sign up</button></div>
+    <form class="auth-form" id="signin">
+      <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input name="password" type="password" placeholder="Your password" required></label>
+      <button class="button" type="submit">Sign in</button>
+    </form>
+    <form class="auth-form hidden" id="signup">
+      <label>Username<input name="username" type="text" autocomplete="username" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+      <label>Confirm password<input name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="button" type="submit">Create account</button>
+    </form>
+    <p class="muted small" id="auth-status" aria-live="polite"></p>
+    <p class="muted small">By continuing, you agree to use Lumen mindfully.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
